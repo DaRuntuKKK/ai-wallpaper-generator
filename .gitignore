@@ -2,6 +2,7 @@
 node_modules/
 out/*.png
 out/*.zip
+!out/preview-全角色.png
 
 # 可重建的抠图缓存
 cache/
