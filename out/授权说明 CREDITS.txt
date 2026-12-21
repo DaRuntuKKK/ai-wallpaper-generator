@@ -1,0 +1,47 @@
+AI 娘化立绘壁纸 · 授权与出处
+=====================================
+
+立绘素材
+  FishArchive 角色立绘图鉴  https://fisharchive.cc/characters
+  角色原设  上善无形（DeepSeek 鲸鱼娘原始形象）/ ZipZipPipe（二次设计及各角色设定）
+  授权协议  CC BY-NC-SA 4.0
+            https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+关于这套壁纸
+  · 背景、配色、排版均为本次自制，立绘未做修改（仅抠底去白）。
+  · 按你的要求，画面内的署名文字已全部移除。
+
+品牌图标（左下角）
+  Claude 星芒、OpenAI 绳结、Google Gemini 四角星、xAI Grok、
+  DeepSeek 鲸鱼、月之暗面 Kimi、阿里通义 Qwen、智谱 Z.ai
+  图形取自官方 VI 资源（经 @lobehub/icons-static-svg 打包，
+  未修改形状，仅按品牌色上色并缩放）。
+
+  用色说明
+    Claude    #D97757  Anthropic 珊瑚橙
+    DeepSeek  #5786FE  鲸鱼蓝
+    Gemini    #8E75B2  Google Gemini 紫
+    Qwen      #615CED  通义千问紫
+    ChatGPT / Grok / Kimi / GLM 官方标识本身即为黑白单色，
+    在深色背景上按规范使用反白版本；为在暗底上更清晰，
+    部分图标做了同色相提亮（不改形状、不换色系）。
+
+  以上均为各公司所有之商标，仅作个人桌面标识用途，
+  不代表任何隶属或背书关系。
+
+  · CC BY-NC-SA 要求「署名 + 非商业 + 相同方式共享」。
+    自己桌面使用、改着玩都没问题；
+    如需对外分享（发帖、打包上传），请把本文件一起附上，
+    或在使用处注明上述作者与协议，避免侵权。
+
+禁止
+  · 任何商业用途（含商用壁纸站、周边、付费内容）。
+  · 去掉署名后再分发。
+
+文件说明
+  wall-<角色>.png        带官方图标与模型名
+  wall-<角色>-clean.png  纯画面，无任何文字
+  分辨率 1920 × 1080
+
+字体
+  品牌名使用 Inter（SIL Open Font License 1.1），非商用无限制。

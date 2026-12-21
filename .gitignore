@@ -1,0 +1,20 @@
+# 依赖与构建产物
+node_modules/
+out/*.png
+out/*.zip
+
+# 可重建的抠图缓存
+cache/
+
+# 本地运行状态
+_壁纸状态.json
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.pyc
+
+# 注意：src/ 原始立绘、fonts/、logo/、out/授权说明 CREDITS.txt 均纳入版本控制，
+# 以保证 CC BY-NC-SA 4.0 署名链与可复现性。
