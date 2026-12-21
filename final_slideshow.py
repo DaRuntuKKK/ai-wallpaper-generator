@@ -4,13 +4,19 @@
 import ctypes
 import ctypes.wintypes as wt
 import os
+import sys
 
 from set_slideshow import (
     guid, vcall, release, GUID,
     CLSID_DesktopWallpaper, IID_IDesktopWallpaper, IID_IShellItemArray,
 )
+from config import WALL_DIR
 
-FOLDER = r"C:\Users\45579\Desktop\AI娘壁纸"
+FOLDER = WALL_DIR
+if "--dir" in sys.argv:
+    i = sys.argv.index("--dir")
+    if i + 1 < len(sys.argv):
+        FOLDER = sys.argv[i + 1]
 ORDER = [
     "wall-claude.png", "wall-chatgpt.png", "wall-gemini.png", "wall-deepseek.png",
     "wall-qwen.png", "wall-kimi.png", "wall-glm.png", "wall-grok.png",

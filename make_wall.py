@@ -9,9 +9,11 @@ from logos import draw_logo
 W, H = 1920, 1080
 BASE = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(BASE, 'src'), os.path.join(BASE, 'out')
-FONT_L = 'C:/Windows/Fonts/segoeuil.ttf'
-FONT_CN = 'C:/Windows/Fonts/Dengl.ttf'
-FONT_LB = 'C:/Windows/Fonts/bahnschrift.ttf'
+WINDIR = os.environ.get('WINDIR', r'C:\Windows')
+FONTS = os.path.join(WINDIR, 'Fonts')
+FONT_L = os.path.join(FONTS, 'segoeuil.ttf')
+FONT_CN = os.path.join(FONTS, 'Dengl.ttf')
+FONT_LB = os.path.join(FONTS, 'bahnschrift.ttf')
 FONT_UI = os.path.join(BASE, 'fonts', 'Inter-var.ttf')
 
 CAST = {

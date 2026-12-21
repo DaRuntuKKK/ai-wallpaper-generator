@@ -1,13 +1,21 @@
 # -*- coding: utf-8 -*-
-"""注册「每天换一张壁纸」的 Windows 计划任务。"""
+"""注册「每天换一张壁纸」的 Windows 计划任务。
+
+壁纸目录与解释器默认取项目配置（config.py），可用环境变量覆盖：
+  AI_WALLPAPER_DIR  壁纸目录
+  AI_PYTHONW        无窗口解释器路径
+无需管理员权限；若被系统拦截，请用管理员身份运行本脚本。
+"""
 
 import os
 import subprocess
 import tempfile
 
-FOLDER = r"C:\Users\45579\Desktop\AI娘壁纸"
-SCRIPT = os.path.join(FOLDER, "_每日轮换.py")
-PYTHONW = r"C:\Users\45579\.workbuddy\binaries\python\versions\3.13.12\pythonw.exe"
+from config import BASE, WALL_DIR, PYTHONW
+
+FOLDER = WALL_DIR
+SCRIPT = os.path.join(BASE, "_每日轮换.py")
+DIR_ARG = "--dir \"{}\"".format(FOLDER)
 TASK_NAME = "AI娘壁纸-每日更换"
 
 XML = """<?xml version="1.0" encoding="UTF-16"?>
@@ -56,11 +64,11 @@ XML = """<?xml version="1.0" encoding="UTF-16"?>
   <Actions Context="Author">
     <Exec>
       <Command>{pythonw}</Command>
-      <Arguments>"{script}"</Arguments>
+      <Arguments>"{script}" {dir_arg}</Arguments>
     </Exec>
   </Actions>
 </Task>
-""".format(pythonw=PYTHONW, script=SCRIPT)
+""".format(pythonw=PYTHONW, script=SCRIPT, dir_arg=DIR_ARG)
 
 tmp = os.path.join(tempfile.gettempdir(), "aiwall_task.xml")
 with open(tmp, "w", encoding="utf-16") as fh:

@@ -1,0 +1,15 @@
+# AI 娘化壁纸生成器 - Python 依赖
+# 安装：pip install -r requirements.txt
+#
+# 生成壁纸（make_wall.py）需要全部三项；
+# 每日轮换 / 幻灯片放映脚本只用标准库（ctypes），无需第三方包。
+
+numpy>=1.24
+Pillow>=10.0
+scipy>=1.11
+
+# 说明：
+# - 开发与测试环境为 Python 3.13 / numpy 2.5.5 / Pillow 13.0.0。
+# - scipy 仅用于 make_wall.py 的抠白底算法（ndimage 连通域/距离变换）。
+# - 品牌图标 PNG 已随仓库提供；只有需要从 logo/*.svg 重新生成图标时，
+#   才另需 Node.js 依赖（见 package.json 的 @resvg/resvg-js）。

@@ -33,11 +33,11 @@
 ### 依赖
 
 ```bash
-pip install numpy pillow scipy
+pip install -r requirements.txt
 ```
 
 - Python 3.x（开发时使用 3.13）
-- 系统字体：`segoeuil.ttf`、`Dengl.ttf`、`bahnschrift.ttf`（Windows 自带）
+- 系统字体：`segoeuil.ttf`、`Dengl.ttf`、`bahnschrift.ttf`（Windows 自带，路径由 `WINDIR` 环境变量自动推导）
 - 仓库内字体：`fonts/Inter-var.ttf`、`fonts/Manrope-var.ttf`（SIL OFL 1.1）
 - 品牌图标 PNG 已随仓库提供；**仅当需要从 SVG 重新生成图标时**才需要 Node.js 与 `npm install`（`@resvg/resvg-js`）
 
@@ -60,12 +60,21 @@ python make_wall.py claude qwen  # 只生成指定角色
 1. **每日轮换**（`_每日轮换.py` + `install_task.py`）：用 `SystemParametersInfoW` 直接设置壁纸，注册 Windows 计划任务每天 08:00 换一张，状态记在 `_壁纸状态.json`。
 2. **原生幻灯片**（`final_slideshow.py` + `set_slideshow.py`）：用 `IDesktopWallpaper` COM 接口指定 8 张图，间隔 24 小时循环。
 
-> 这两个脚本里的目标目录与 Python 路径目前是写死的绝对路径，在你自己机器上用之前请先改成实际路径。
+所有路径都集中在 `config.py`，默认相对本项目，clone 下来即可用：
+
+- **壁纸目录**默认是项目内 `out/`（即 `make_wall.py` 的生成产物）。
+- 想部署到别处（如桌面目录），二选一，无需改源码：
+  - 环境变量：`set AI_WALLPAPER_DIR=D:\你的壁纸目录`
+  - 命令行参数：`python _每日轮换.py --dir D:\你的壁纸目录`
+- **Python 解释器**默认取当前解释器对应的 `pythonw.exe`；需要指定时用环境变量 `AI_PYTHONW`。
+- `install_task.py` 注册计划任务时，会把当前壁纸目录通过 `--dir` 写进任务参数，不依赖开机时的环境变量。
 
 ## 项目结构
 
 ```
 .
+├── config.py             # 集中配置：壁纸目录、Python 解释器路径
+├── requirements.txt      # Python 依赖列表
 ├── make_wall.py          # 主生成器：抠白底 / 主色提取 / 背景光效 / 排版合成
 ├── logos.py              # 品牌图标：按墨迹包围盒归一化，按品牌色上色
 ├── marks.py              # 早期标记脚本（保留）

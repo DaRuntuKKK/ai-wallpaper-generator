@@ -80,4 +80,5 @@ def main(folder, tick_ms=86400000, shuffle=False):
 
 if __name__ == "__main__":
     import sys
-    main(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\45579\Desktop\AI娘壁纸")
+    from config import WALL_DIR
+    main(sys.argv[1] if len(sys.argv) > 1 else WALL_DIR)
